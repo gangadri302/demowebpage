@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluentPro | Beginner to Pro English Academy</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        /* --- Base & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* --- Ambient Animated Glows --- */
+        .bg-glow {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            animation: floatBlob 12s infinite alternate ease-in-out;
+        }
+        .glow-1 { top: -120px; left: -100px; background: rgba(99, 102, 241, 0.35); }
+        .glow-2 { bottom: -120px; right: -100px; background: rgba(236, 72, 153, 0.28); animation-delay: 4s; }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(70px, 90px) scale(1.2); }
+        }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(14px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #ffffff; }
+
+        .btn-primary {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 8% 60px;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+            animation: slideUp 1s ease forwards;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 20px;
+            color: #a5b4fc;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.4rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .typing-text {
+            color: #ec4899;
+            border-right: 3px solid #ec4899;
+            padding-right: 6px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .hero-text p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        /* Floating Animated Card */
+        .hero-visual {
+            position: relative;
+            width: 430px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            backdrop-filter: blur(16px);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: floatCard 4s infinite ease-in-out;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-16px); }
+        }
+
+        .chat-bubble {
+            background: rgba(99, 102, 241, 0.18);
+            padding: 15px 18px;
+            border-radius: 16px;
+            border-left: 4px solid #6366f1;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .chat-bubble.reply {
+            background: rgba(236, 72, 153, 0.18);
+            border-left: none;
+            border-right: 4px solid #ec4899;
+            text-align: right;
+        }
+
+        .tip-tag {
+            font-size: 0.82rem;
+            color: #38bdf8;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        /* --- Sections General --- */
+        section { padding: 90px 8%; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p { color: #94a3b8; }
+
+        /* --- Roadmap Grid --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 35px 28px;
+            border-radius: 20px;
+            transition: transform 0.4s, background 0.4s, border-color 0.4s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: #6366f1;
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; }
+
+        /* --- 3D Flip Flashcards with Audio --- */
+        .flip-card {
+            background-color: transparent;
+            height: 240px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner, .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .flip-front { background: rgba(30, 41, 59, 0.65); }
+
+        .flip-front span {
+            font-size: 0.78rem;
+            color: #ec4899;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .flip-front small {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        .flip-back {
+            background: linear-gradient(135deg, #4f46e5, #db2777);
+            transform: rotateY(180deg);
+        }
+
+        .flip-back p {
+            font-size: 0.9rem;
+            margin: 10px 0 15px;
+            color: #f1f5f9;
+        }
+
+        .speak-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .speak-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
+        /* --- Interactive Practice Quiz --- */
+        .quiz-box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            color: #f8fafc;
